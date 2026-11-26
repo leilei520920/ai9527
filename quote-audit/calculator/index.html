@@ -1,56 +1,74 @@
 <!doctype html>
-<html lang="zh-CN" data-type="software" data-radius="soft" data-buttons="solid">
+<html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f5ed">
-<meta name="description" content="根据报价单处理量和人工复核比例计算月成本。">
-<meta name="robots" content="noindex, follow">
-<meta name="page-type" content="software">
-<meta name="site-kind" content="software">
-<meta property="og:type" content="website">
-<meta property="og:title" content="成本计算器 | 报价核对台">
-<meta property="og:description" content="根据报价单处理量和人工复核比例计算月成本。">
-<title>成本计算器 | 报价核对台</title>
-<link rel="icon" type="image/png" href="../mark.png">
-<link rel="stylesheet" href="../site.css">
-<link rel="stylesheet" href="../assets/motion/motion.css">
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-
-<script defer src="../site.js"></script>
-<script type="module" src="../assets/motion/motion.js"></script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#f4f7fb">
+  <meta name="description" content="根据软件费用、处理量和人工复核比例估算中文报价单的月处理成本。">
+  <meta property="og:title" content="报价单处理成本估算｜报价核对台">
+  <meta property="og:description" content="根据软件费用、处理量和人工复核比例估算中文报价单的月处理成本。">
+  <meta property="og:type" content="website">
+  <title>报价单处理成本估算｜报价核对台</title>
+  <link rel="icon" type="image/png" href="../mark.png">
+  <link rel="stylesheet" href="../site.css?v=2">
+  <script defer src="../site.js?v=2"></script>
 </head>
 <body>
-<a class="skip" href="#main">跳到正文</a>
-<header class="header"><div class="wrap head-inner"><a class="brand" href="../index.html"><span class="mark" aria-hidden="true"></span>报价核对台</a><nav class="nav" aria-label="主导航">
-<a href="../index.html">工具对比</a><a href="../index.html#cases">失败案例</a><a href="../calculator/index.html" aria-current="page">成本计算</a>
-</nav><span class="header-note">站点预览</span></div></header>
-<main id="main" tabindex="-1">
-    <section class="hero calc-page" data-enter><div class="wrap">
-      <div class="calc-head" data-enter><div class="crumb"><a href="../index.html">工具对比</a><span aria-hidden="true">/</span><span>成本计算</span></div>
-      <div class="eyebrow">报价单处理预算</div><h1>报价单转 Excel 每月花多少？</h1>
-      <p>填入处理量、软件费和人工复核时间，查看每月预算。默认数字为演算示例。</p></div>
-      <div class="calculator" data-enter>
-        <form id="calculator" class="calc-form"><h2>处理量与单价</h2><div class="inputs"><label for="documents">每月处理份数<input id="documents" name="documents" type="number" inputmode="decimal" min="0" max="10000000" step="1" value="300" required></label><label for="fixed">每月固定软件费（元）<input id="fixed" name="fixed" type="number" inputmode="decimal" min="0" max="10000000" step="0.01" value="99" required></label><label for="unit">每份处理费（元）<input id="unit" name="unit" type="number" inputmode="decimal" min="0" max="100000" step="0.01" value="0.20" required></label><label for="rate">需要人工复核的比例（%）<input id="rate" name="rate" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="20" required></label><label for="minutes">每份复核时间（分钟）<input id="minutes" name="minutes" type="number" inputmode="decimal" min="0" max="1440" step="0.01" value="3" required></label><label for="hourly">人力时薪（元）<input id="hourly" name="hourly" type="number" inputmode="decimal" min="0" max="100000" step="0.01" value="60" required></label></div>
-          <div class="buttons"><button class="button btn btn--primary" type="submit">计算月成本 <span class="arrow" aria-hidden="true">→</span></button>
-          <button class="button btn quiet btn--secondary" type="reset">恢复示例</button></div>
-          <details class="formula"><summary>查看计算公式</summary>
-            <p>复核工时 = 每月份数 × 复核比例 × 每份分钟数 ÷ 60。</p>
-            <p>月成本 = 固定软件费 + 每月份数 × 每份处理费 + 复核工时 × 时薪。</p>
-          </details>
-        </form>
-        <div class="calc-results">
-          <h2>每月预算</h2><p id="calculation-error" role="status" hidden>请填写每个数字，并检查取值范围。</p>
-          <div id="calculation-result" aria-live="polite" aria-atomic="true">
-            <div class="cost-total"><div class="cost" id="amount-total">¥339.00</div><p>人工复核时间 <strong id="review-hours">3 小时／月</strong></p></div>
-            <dl class="cost-items"><div><dt>固定软件费</dt><dd id="amount-software">¥99.00</dd></div>
-            <div><dt>按份处理费</dt><dd id="amount-processing">¥60.00</dd></div>
-            <div><dt>人工复核费</dt><dd id="amount-review">¥180.00</dd></div></dl>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html"><span class="wordmark-icon" aria-hidden="true"><i></i><i></i><i></i></span>报价核对台</a>
+      <nav class="main-nav" aria-label="主导航"><a class="nav-link" href="../index.html#comparison" >实测对比</a><a class="nav-link" href="../index.html#cases" >失败案例</a><a class="nav-link" href="../calculator/index.html" aria-current="page">成本估算</a></nav>
+      <a class="header-download" href="../samples/benchmark.json" download>下载数据 <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+  <section class="calculator-page shell" aria-labelledby="cost-title">
+    <nav class="breadcrumbs" aria-label="面包屑"><a class="link" href="../index.html#comparison" >实测对比</a><span aria-hidden="true">/</span><span aria-current="page">成本估算</span></nav>
+    <h1 id="cost-title">报价单处理成本</h1>
+    <p class="intro">修改处理量、软件费与复核时间，查看每月预算和费用构成。</p>
+    <div class="calculator-grid">
+      <form id="calculator" class="parameter-panel" autocomplete="off" novalidate>
+        <h2>处理与复核参数</h2>
+        <div role="group" aria-label="每月处理量快捷选项" class="preset-bar" hidden data-presets><button type="button" data-volume="100" aria-pressed="false">100 份</button><button type="button" data-volume="300" aria-pressed="true">300 份</button><button type="button" data-volume="1000" aria-pressed="false">1,000 份</button></div>
+        <div class="field-grid"><div class="field"><label for="documents">每月处理量<span>份／月</span></label>
+          <input id="documents" name="documents" type="number" min="0" max="10000000" step="1" value="300" inputmode="numeric" autocomplete="off" aria-describedby="documents-error" required>
+          <span class="field-error" id="documents-error" hidden></span></div><div class="field"><label for="fixed">软件固定费<span>元／月</span></label>
+          <input id="fixed" name="fixed" type="number" min="0" max="10000000" step="0.01" value="99" inputmode="decimal" autocomplete="off" aria-describedby="fixed-error" required>
+          <span class="field-error" id="fixed-error" hidden></span></div><div class="field"><label for="unit">单份处理费<span>元／份</span></label>
+          <input id="unit" name="unit" type="number" min="0" max="100000" step="0.01" value="0.20" inputmode="decimal" autocomplete="off" aria-describedby="unit-error" required>
+          <span class="field-error" id="unit-error" hidden></span></div><div class="field"><label for="rate">人工复核比例<span>%</span></label>
+          <input id="rate" name="rate" type="number" min="0" max="100" step="0.01" value="20" inputmode="decimal" autocomplete="off" aria-describedby="rate-error" required>
+          <span class="field-error" id="rate-error" hidden></span></div><div class="field"><label for="minutes">单份复核时长<span>分钟</span></label>
+          <input id="minutes" name="minutes" type="number" min="0" max="1440" step="0.01" value="3" inputmode="decimal" autocomplete="off" aria-describedby="minutes-error" required>
+          <span class="field-error" id="minutes-error" hidden></span></div><div class="field"><label for="hourly">人工时薪<span>元／小时</span></label>
+          <input id="hourly" name="hourly" type="number" min="0" max="100000" step="0.01" value="60" inputmode="decimal" autocomplete="off" aria-describedby="hourly-error" required>
+          <span class="field-error" id="hourly-error" hidden></span></div></div>
+        <div class="actions form-actions"><button type="submit" class="button primary">计算月成本</button><button type="reset" class="button secondary">恢复示例</button></div>
+        <noscript><p>启用 JavaScript 后可以自定义计算。预算显示默认参数的结果。</p></noscript>
+      </form>
+      <div>
+        <section class="result-panel" aria-labelledby="result-title">
+          <h2 id="result-title">每月预算</h2><p id="calculation-error" role="status" hidden>改正标出的参数后，预算会自动更新。</p>
+          <div id="calculation-result">
+            <div class="total-line"><strong id="amount-total">¥339.00</strong><span>元／月</span></div>
+            <p class="review-hours">人工复核 <strong id="review-hours">3 小时／月</strong></p>
+            <div class="cost-track" aria-hidden="true"><span class="software" style="flex-grow:99"></span><span class="processing" style="flex-grow:60"></span><span class="review" style="flex-grow:180"></span></div>
+            <dl class="cost-breakdown"><div><dt><span class="cost-swatch software" aria-hidden="true"></span>软件固定费</dt><dd id="amount-software">¥99.00</dd></div><div><dt><span class="cost-swatch processing" aria-hidden="true"></span>按份处理费</dt><dd id="amount-processing">¥60.00</dd></div><div><dt><span class="cost-swatch review" aria-hidden="true"></span>人工复核费</dt><dd id="amount-review">¥180.00</dd></div></dl>
+            <p class="sr-only" id="cost-announcement" aria-live="polite"></p>
           </div>
-        </div>
+        </section>
+        <details class="study-details cost-method"><summary>查看计算公式</summary>
+          <p>人工复核工时 = 每月处理量 × 复核比例 × 每份复核分钟数 ÷ 60。</p>
+          <p>月总成本 = 软件固定费 + 每月处理量 × 单份处理费 + 复核工时 × 时薪。</p>
+        </details>
       </div>
-    </div></section></main>
-<footer class="footer"><div class="wrap foot-inner"><a class="brand" href="../index.html"><span class="mark" aria-hidden="true"></span>报价核对台</a><nav class="foot-links" aria-label="页尾导航"><a href="../index.html#cases">浏览失败案例</a><a href="../calculator/index.html">估算每月成本</a></nav></div></footer>
-</body></html>
+    </div>
+  </section></main>
+  <footer class="site-footer"><div class="shell footer-inner"><a class="wordmark" href="../index.html"><span class="wordmark-icon" aria-hidden="true"><i></i><i></i><i></i></span>报价核对台</a>
+    <span>中文 PDF 报价单提取与复核</span>
+    <nav aria-label="页尾导航"><a class="link" href="../index.html#comparison" >查看实测</a><a class="link" href="../calculator/index.html" >估算成本</a></nav>
+  </div></footer>
+</body>
+</html>
