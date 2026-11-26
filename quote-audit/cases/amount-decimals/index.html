@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ed">
+<meta name="description" content="扫描报价单上的小数点很容易和底纹混在一起。这个错误样例把 128.50 写成 1,285.00，足以改变采购判断。">
+<meta name="robots" content="noindex, follow">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta property="og:type" content="website">
+<meta property="og:title" content="小数点丢失导致金额放大十倍 | 报价核对台">
+<meta property="og:description" content="扫描报价单上的小数点很容易和底纹混在一起。这个错误样例把 128.50 写成 1,285.00，足以改变采购判断。">
+<title>小数点丢失导致金额放大十倍 | 报价核对台</title>
+<link rel="icon" type="image/png" href="../../mark.png">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../assets/motion/motion.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../../assets/moments/moments.js">
+<link rel="modulepreload" href="../../assets/moments/lib.js">
+<link rel="modulepreload" href="../../assets/moments/line-carries-colour/moment.js">
+<script defer src="../../site.js"></script>
+<script type="module" src="../../assets/motion/motion.js"></script>
+<script type="module" src="../../assets/moments/moments.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="header"><div class="wrap head-inner"><a class="brand" href="../../index.html"><span class="mark" aria-hidden="true"></span>报价核对台</a><nav class="nav" aria-label="主导航">
+<a href="../../index.html">工具对比</a><a href="../../index.html#cases" aria-current="page">失败案例</a><a href="../../calculator/index.html">成本计算</a>
+</nav><span class="header-note">站点预览</span></div></header>
+<main id="main" tabindex="-1">
+    <section class="hero hero--split case-hero" data-enter><div class="wrap hero-grid">
+      <div data-enter><div class="crumb"><a href="../../index.html#cases">失败案例</a><span aria-hidden="true">/</span><span>小数点</span></div>
+        <div class="eyebrow">数值错误</div><h1>小数点丢失导致金额放大十倍</h1><p>扫描报价单上的小数点很容易和底纹混在一起。这个错误样例把 128.50 写成 1,285.00，足以改变采购判断。</p>
+        <div class="buttons"><a class="button btn btn--primary" href="#review">查看复核步骤<span class="arrow" aria-hidden="true">↓</span></a><a class="button btn quiet btn--secondary" href="../../samples/amount-decimals.pdf" download>下载示例 PDF<span class="arrow" aria-hidden="true">↓</span></a></div>
+      </div>
+    <div class="demo-board" data-enter>
+      <div class="frame app-frame" data-example>
+        <div class="frame-bar"><span>报价单核对</span><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="frame-main">
+          <h2 class="frame-title">小数点示例</h2>
+          <div class="switcher" role="group" aria-label="查看错误导出或标准结果">
+            <button type="button" data-view="wrong" aria-pressed="true" aria-controls="wrong-panel">错误导出</button>
+            <button type="button" data-view="correct" aria-pressed="false" aria-controls="correct-panel">标准结果</button>
+          </div>
+          <div id="wrong-panel" data-panel="wrong"><table class="sheet" aria-label="错误导出示例"><thead><tr><th scope="col">项目</th><th scope="col">数量</th><th scope="col">单价（元）</th><th scope="col">金额（元）</th></tr></thead><tbody><tr><th scope="row">小号纸箱</th><td>5</td><td>12.00</td><td>60.00</td></tr><tr><th scope="row">防震袋</th><td>5</td><td>25.70</td><td class="flag">1,285.00</td></tr><tr><th scope="row">封箱胶带</th><td>2</td><td>9.20</td><td>18.40</td></tr></tbody></table><p class="frame-note">第 2 行的金额错误显示为 1,285.00 元。</p></div>
+          <div id="correct-panel" data-panel="correct" hidden><table class="sheet" aria-label="标准结果"><thead><tr><th scope="col">项目</th><th scope="col">数量</th><th scope="col">单价（元）</th><th scope="col">金额（元）</th></tr></thead><tbody><tr><th scope="row">小号纸箱</th><td>5</td><td>12.00</td><td>60.00</td></tr><tr><th scope="row">防震袋</th><td>5</td><td>25.70</td><td class="fixed">128.50</td></tr><tr><th scope="row">封箱胶带</th><td>2</td><td>9.20</td><td>18.40</td></tr></tbody></table><p class="frame-note ok">第 2 行的金额是 128.50 元，和数量乘以单价一致。</p></div>
+        </div>
+      </div>
+    </div>
+    </div></section>
+    <section class="case-body" id="review" data-moment="line-carries-colour"><div class="wrap">
+      <div class="case-grid">
+        <div><h2>复核步骤</h2><ol class="check-list"><li>放大扫描件核对金额栏的小数点和千分位。</li><li>逐行比较金额与数量乘单价，将有差异的行标记出来。</li><li>再用原单合计核对 Excel 金额列求和结果。</li></ol></div>
+        <aside class="file-panel"><h3>可下载的样本</h3><p>自制样本和人为构造的错误导出，用于复现这一类问题。</p>
+          <a class="text-link" href="../../samples/amount-decimals.pdf" download>示例报价单 PDF <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="text-link" href="../../samples/amount-decimals-wrong.xlsx" download>错误导出 Excel <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="text-link" href="../../samples/amount-decimals-expected.xlsx" download>标准结果 Excel <span class="arrow" aria-hidden="true">↓</span></a>
+        </aside>
+      </div>
+      <nav class="next-row" aria-label="案例导航"><a class="text-link" href="../../index.html#cases"><span class="arrow" aria-hidden="true">←</span>返回案例列表</a>
+      <a class="text-link" href="../missing-rows/index.html">下一个案例：跨页漏行 <span class="arrow" aria-hidden="true">→</span></a></nav>
+    </div></section></main>
+<footer class="footer"><div class="wrap foot-inner"><a class="brand" href="../../index.html"><span class="mark" aria-hidden="true"></span>报价核对台</a><nav class="foot-links" aria-label="页尾导航"><a href="../../index.html#cases">浏览失败案例</a><a href="../../calculator/index.html">估算每月成本</a></nav></div></footer>
+</body></html>

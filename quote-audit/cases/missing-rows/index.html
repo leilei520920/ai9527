@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ed">
+<meta name="description" content="报价单跨页时，续页的重复表头紧贴第一条明细。这个错误样例跳过了续页首条明细，漏掉 90.00 元。">
+<meta name="robots" content="noindex, follow">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta property="og:type" content="website">
+<meta property="og:title" content="跨页表格漏掉续页第一行 | 报价核对台">
+<meta property="og:description" content="报价单跨页时，续页的重复表头紧贴第一条明细。这个错误样例跳过了续页首条明细，漏掉 90.00 元。">
+<title>跨页表格漏掉续页第一行 | 报价核对台</title>
+<link rel="icon" type="image/png" href="../../mark.png">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../assets/motion/motion.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../../assets/moments/moments.js">
+<link rel="modulepreload" href="../../assets/moments/lib.js">
+<link rel="modulepreload" href="../../assets/moments/line-carries-colour/moment.js">
+<script defer src="../../site.js"></script>
+<script type="module" src="../../assets/motion/motion.js"></script>
+<script type="module" src="../../assets/moments/moments.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="header"><div class="wrap head-inner"><a class="brand" href="../../index.html"><span class="mark" aria-hidden="true"></span>报价核对台</a><nav class="nav" aria-label="主导航">
+<a href="../../index.html">工具对比</a><a href="../../index.html#cases" aria-current="page">失败案例</a><a href="../../calculator/index.html">成本计算</a>
+</nav><span class="header-note">站点预览</span></div></header>
+<main id="main" tabindex="-1">
+    <section class="hero hero--split case-hero" data-enter><div class="wrap hero-grid">
+      <div data-enter><div class="crumb"><a href="../../index.html#cases">失败案例</a><span aria-hidden="true">/</span><span>跨页漏行</span></div>
+        <div class="eyebrow">结构错误</div><h1>跨页表格漏掉续页第一行</h1><p>报价单跨页时，续页的重复表头紧贴第一条明细。这个错误样例跳过了续页首条明细，漏掉 90.00 元。</p>
+        <div class="buttons"><a class="button btn btn--primary" href="#review">查看复核步骤<span class="arrow" aria-hidden="true">↓</span></a><a class="button btn quiet btn--secondary" href="../../samples/missing-rows.pdf" download>下载示例 PDF<span class="arrow" aria-hidden="true">↓</span></a></div>
+      </div>
+    <div class="demo-board" data-enter>
+      <div class="frame app-frame" data-example>
+        <div class="frame-bar"><span>报价单核对</span><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="frame-main">
+          <h2 class="frame-title">跨页漏行示例</h2>
+          <div class="switcher" role="group" aria-label="查看错误导出或标准结果">
+            <button type="button" data-view="wrong" aria-pressed="true" aria-controls="wrong-panel">错误导出</button>
+            <button type="button" data-view="correct" aria-pressed="false" aria-controls="correct-panel">标准结果</button>
+          </div>
+          <div id="wrong-panel" data-panel="wrong"><table class="sheet" aria-label="错误导出示例"><thead><tr><th scope="col">项目</th><th scope="col">数量</th><th scope="col">单价（元）</th><th scope="col">金额（元）</th></tr></thead><tbody><tr><th scope="row">外箱</th><td>10</td><td>15.30</td><td>153.00</td></tr><tr><td class="flag-empty" colspan="4">漏掉 1 条明细</td></tr><tr><th scope="row">分隔卡板</th><td>10</td><td>10.00</td><td>100.00</td></tr></tbody></table><p class="frame-note">第 2 页第一条明细「加厚内衬」未出现在错误导出里。</p></div>
+          <div id="correct-panel" data-panel="correct" hidden><table class="sheet" aria-label="标准结果"><thead><tr><th scope="col">项目</th><th scope="col">数量</th><th scope="col">单价（元）</th><th scope="col">金额（元）</th></tr></thead><tbody><tr><th scope="row">外箱</th><td>10</td><td>15.30</td><td>153.00</td></tr><tr><th scope="row" class="fixed">加厚内衬</th><td class="fixed">10</td><td class="fixed">9.00</td><td class="fixed">90.00</td></tr><tr><th scope="row">分隔卡板</th><td>10</td><td>10.00</td><td>100.00</td></tr></tbody></table><p class="frame-note ok">「加厚内衬」已恢复，正确合计为 343.00 元。</p></div>
+        </div>
+      </div>
+    </div>
+    </div></section>
+    <section class="case-body" id="review" data-moment="line-carries-colour"><div class="wrap">
+      <div class="case-grid">
+        <div><h2>复核步骤</h2><ol class="check-list"><li>逐页核对首尾明细，重点检查续页表头下面的第一行。</li><li>按 PDF 页码记录每页的行数，加总后和 Excel 明细数比对。</li><li>核对金额列总计和原报价单上给出的总计。</li></ol></div>
+        <aside class="file-panel"><h3>可下载的样本</h3><p>自制样本和人为构造的错误导出，用于复现这一类问题。</p>
+          <a class="text-link" href="../../samples/missing-rows.pdf" download>示例报价单 PDF <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="text-link" href="../../samples/missing-rows-wrong.xlsx" download>错误导出 Excel <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="text-link" href="../../samples/missing-rows-expected.xlsx" download>标准结果 Excel <span class="arrow" aria-hidden="true">↓</span></a>
+        </aside>
+      </div>
+      <nav class="next-row" aria-label="案例导航"><a class="text-link" href="../../index.html#cases"><span class="arrow" aria-hidden="true">←</span>返回案例列表</a>
+      <a class="text-link" href="../merged-cells/index.html">下一个案例：合并表头 <span class="arrow" aria-hidden="true">→</span></a></nav>
+    </div></section></main>
+<footer class="footer"><div class="wrap foot-inner"><a class="brand" href="../../index.html"><span class="mark" aria-hidden="true"></span>报价核对台</a><nav class="foot-links" aria-label="页尾导航"><a href="../../index.html#cases">浏览失败案例</a><a href="../../calculator/index.html">估算每月成本</a></nav></div></footer>
+</body></html>

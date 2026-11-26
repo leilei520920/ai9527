@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ed">
+<meta name="description" content="对比三款工具在中文报价单 PDF 上的提取结果，查看三种错误并估算人工复核开销。">
+<meta name="robots" content="noindex, follow">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta property="og:type" content="website">
+<meta property="og:title" content="报价核对台 | 报价单 PDF 转 Excel">
+<meta property="og:description" content="对比三款工具在中文报价单 PDF 上的提取结果，查看三种错误并估算人工复核开销。">
+<title>报价核对台 | 报价单 PDF 转 Excel</title>
+<link rel="icon" type="image/png" href="./mark.png">
+<link rel="stylesheet" href="./site.css">
+<link rel="stylesheet" href="./assets/motion/motion.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="./assets/moments/moments.js">
+<link rel="modulepreload" href="./assets/moments/lib.js">
+<link rel="modulepreload" href="./assets/moments/line-carries-colour/moment.js">
+<script defer src="./site.js"></script>
+<script type="module" src="./assets/motion/motion.js"></script>
+<script type="module" src="./assets/moments/moments.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="header"><div class="wrap head-inner"><a class="brand" href="./index.html"><span class="mark" aria-hidden="true"></span>报价核对台</a><nav class="nav" aria-label="主导航">
+<a href="./index.html" aria-current="page">工具对比</a><a href="./index.html#cases">失败案例</a><a href="./calculator/index.html">成本计算</a>
+</nav><span class="header-note">站点预览</span></div></header>
+<main id="main" tabindex="-1">
+    <section class="hero hero--split" data-enter><div class="wrap hero-grid">
+      <div data-enter><div class="eyebrow">给需要批量核对报价的采购人员</div>
+        <h1><span>报价单转 Excel</span><span>怎么核对？</span></h1>
+        <p>用 3 份样例找出错列、金额误读和跨页漏行，再算一算每月要花多少时间复核。</p>
+        <div class="buttons"><a class="button btn btn--primary" href="#comparison">查看方案对比<span class="arrow" aria-hidden="true">↓</span></a><a class="button btn quiet btn--secondary" href="calculator/index.html">计算复核成本<span class="arrow" aria-hidden="true">↗</span></a></div>
+      </div>
+      
+    <div class="demo-board" data-enter>
+      <div class="frame app-frame" data-example>
+        <div class="frame-bar"><span>报价单核对</span><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="frame-main">
+          <h2 class="frame-title">小数点示例</h2>
+          <div class="switcher" role="group" aria-label="查看错误导出或标准结果">
+            <button type="button" data-view="wrong" aria-pressed="true" aria-controls="wrong-panel">错误导出</button>
+            <button type="button" data-view="correct" aria-pressed="false" aria-controls="correct-panel">标准结果</button>
+          </div>
+          <div id="wrong-panel" data-panel="wrong"><table class="sheet" aria-label="错误导出示例"><thead><tr><th scope="col">项目</th><th scope="col">数量</th><th scope="col">单价（元）</th><th scope="col">金额（元）</th></tr></thead><tbody><tr><th scope="row">小号纸箱</th><td>5</td><td>12.00</td><td>60.00</td></tr><tr><th scope="row">防震袋</th><td>5</td><td>25.70</td><td class="flag">1,285.00</td></tr><tr><th scope="row">封箱胶带</th><td>2</td><td>9.20</td><td>18.40</td></tr></tbody></table><p class="frame-note">第 2 行的金额错误显示为 1,285.00 元。</p></div>
+          <div id="correct-panel" data-panel="correct" hidden><table class="sheet" aria-label="标准结果"><thead><tr><th scope="col">项目</th><th scope="col">数量</th><th scope="col">单价（元）</th><th scope="col">金额（元）</th></tr></thead><tbody><tr><th scope="row">小号纸箱</th><td>5</td><td>12.00</td><td>60.00</td></tr><tr><th scope="row">防震袋</th><td>5</td><td>25.70</td><td class="fixed">128.50</td></tr><tr><th scope="row">封箱胶带</th><td>2</td><td>9.20</td><td>18.40</td></tr></tbody></table><p class="frame-note ok">第 2 行的金额是 128.50 元，和数量乘以单价一致。</p></div>
+        </div>
+      </div>
+    </div>
+    </div></section>
+    <section class="section" id="comparison"><div class="wrap">
+      <div class="eyebrow">核对方法</div><h2>三款 PDF 提取工具实测</h2>
+      <p class="section-copy">三款工具都跑了同样的 3 份自制样本。使用默认提取方式，扫描件一栏未启用 OCR。</p>
+      <div class="table-frame"><div class="table-scroll" tabindex="0" role="region" aria-label="三款 PDF 提取工具的实测对比表">
+      <table class="matrix"><thead><tr><th scope="col">工具</th><th scope="col">合并表头</th><th scope="col">图像扫描件</th><th scope="col">跨页明细</th></tr></thead><tbody><tr><th scope="row">pdfplumber 0.11.9</th><td>提取 3 行，另带一行合并表头</td><td>未提取到表格</td><td>两页共提取 3 行，带重复表头</td></tr><tr><th scope="row">pypdf 6.21.4</th><td>文本可读，单元格逐行输出</td><td>未提取到文字</td><td>两页文字完整，需按字段重组</td></tr><tr><th scope="row">pypdfium2 5.13.0</th><td>文本可读，保留明细行</td><td>未提取到文字</td><td>两页明细可读，需合并表头</td></tr></tbody></table></div></div>
+      <div class="under-table"><span><a href="samples/benchmark.json" class="text-link" download>下载实测记录 <span class="arrow" aria-hidden="true">↓</span></a></span>
+      <a href="#cases" class="text-link">浏览案例和样本 <span class="arrow" aria-hidden="true">↓</span></a></div>
+    </div></section>
+    <section class="section cases-section" id="cases" data-moment="line-carries-colour" data-moment-opts='{"from":"surface"}'><div class="wrap">
+      <div class="eyebrow">失败案例</div><h2>三种常见的转换错误</h2>
+      <p class="section-copy">打开案例，切换错误导出和标准结果，看看问题出现在哪个单元格。</p>
+      <div class="cards">
+    <a class="card" href="cases/merged-cells/index.html">
+      <span class="card-top"><span class="card-icon" aria-hidden="true">↔</span>结构错误</span>
+      <h3>合并表头</h3><p>金额对得上，数量和单价却放反了。</p><span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    
+    <a class="card" href="cases/amount-decimals/index.html">
+      <span class="card-top"><span class="card-icon" aria-hidden="true">0.0</span>数值错误</span>
+      <h3>小数点</h3><p>原单写的是 128.50 元，导出成了 1,285.00 元。</p><span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    
+    <a class="card" href="cases/missing-rows/index.html">
+      <span class="card-top"><span class="card-icon" aria-hidden="true">↓</span>结构错误</span>
+      <h3>跨页漏行</h3><p>第二页首条明细消失，表格少了 90.00 元。</p><span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    </div>
+    </div></section></main>
+<footer class="footer"><div class="wrap foot-inner"><a class="brand" href="./index.html"><span class="mark" aria-hidden="true"></span>报价核对台</a><nav class="foot-links" aria-label="页尾导航"><a href="./index.html#cases">浏览失败案例</a><a href="./calculator/index.html">估算每月成本</a></nav></div></footer>
+</body></html>
